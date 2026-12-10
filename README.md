@@ -87,6 +87,12 @@ First, you need to set up the app's config file.
 
 Copy the `/private/config_dummy.ini` file to `/private/config.ini` and change the necessary DB connection configuration.
 
+Secrets (database password, S3 keys, Matomo token, production SMTP account) live in `/private/config.neon`, which
+is git-ignored and loaded after the other service configs. Copy `/private/config.neon.dist` to
+`/private/config.neon` and fill in the values. In production, `mail.username` and `mail.password` must be set
+there: `config/services.neon` only holds empty placeholders. In development leave them out; the mailer then uses
+the sandbox account from `config/servicesDebug.neon`.
+
 Then, install the application by calling:
 
 ```shell
