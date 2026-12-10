@@ -199,11 +199,9 @@ services:
 		create: App\Latte\LacExtension
 		tags:
 			- templating
-	templating.latte.tracy: Latte\Bridges\Tracy\TracyExtension
 	templating.latte.engine:
 		setup:
 			- addExtension(@templating.latte.lac)
-			- addExtension(@templating.latte.tracy)
 	requestValidationMapper: Lsr\Core\Requests\Validation\RequestValidationMapper
 
 	matomo:
