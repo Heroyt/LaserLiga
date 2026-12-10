@@ -13,3 +13,9 @@ services:
 		password: %mail.password%,
 		encryption: %mail.encryption%
 	)
+	# The Tracy panel keeps every rendered template with its parameters for the request's lifetime.
+	# Debug only: in production it is unused work, and a persistent worker would never release it.
+	templating.latte.tracy: Latte\Bridges\Tracy\TracyExtension
+	templating.latte.engine:
+		setup:
+			- addExtension(@templating.latte.tracy)
