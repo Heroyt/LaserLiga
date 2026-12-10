@@ -32,6 +32,7 @@ private/*
 !private/.htaccess
 !private/docker-config.ini
 !private/config_dummy.ini
+!private/config.neon.dist
 build/
 *.cache
 logs/

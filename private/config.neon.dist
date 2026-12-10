@@ -1,0 +1,22 @@
+# Secrets and per-environment parameters. Copy to private/config.neon (git-ignored) and fill in.
+# Loaded last (config/services.php), so these values override config/services*.neon.
+parameters:
+	db:
+		host: localhost
+		user: root
+		database: laserliga
+		password: ''
+	s3:
+		bucket: ''
+		endpoint: ''
+		region: ''
+		credentials:
+			key: ''
+			secret: ''
+	matomo:
+		token: ''
+	# Production SMTP account (config/services.neon). Leave out in development: config/servicesDebug.neon
+	# points the mailer at a sandbox; values set here override it.
+	mail:
+		username: ''
+		password: ''
