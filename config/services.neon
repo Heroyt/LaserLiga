@@ -3,8 +3,10 @@ includes:
 parameters:
 	mail:
 		host: 'mx.hotnet.cz'
-		username: 'app@laserliga.cz'
-		password: 'z#LWJrF7g5y'
+		# SMTP credentials are secrets: set mail.username and mail.password in private/config.neon
+		# (see private/config.neon.dist). private/config.neon is loaded after this file and overrides it.
+		username: ''
+		password: ''
 		encryption: 'tsl'
 services:
 	mailer: Nette\Mail\SmtpMailer(
