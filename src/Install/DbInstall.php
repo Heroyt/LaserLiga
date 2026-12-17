@@ -101,15 +101,13 @@ class DbInstall implements InstallInterface
 					$currTableVersion = $tableVersions[$tableName] ?? '0.0';
 					$maxVersion = $currTableVersion;
 					foreach ($info->modifications as $version => $queries) {
-						// Check versions
-						if ($version !== 'always') {
-							if (version_compare($currTableVersion, $version) > 0) {
-								// Skip if this version have already been processed
-								continue;
-							}
-							if (version_compare($maxVersion, $version) < 0) {
-								$maxVersion = $version;
-							}
+						// The version the table already has is applied: running it again only fails.
+						if (!self::isModificationPending($currTableVersion, $version)) {
+							continue;
+						}
+						$version = (string) $version;
+						if ($version !== 'always' && version_compare($maxVersion, $version) < 0) {
+							$maxVersion = $version;
 						}
 
 						// Run ALTER TABLE queries for current version
@@ -287,6 +285,15 @@ class DbInstall implements InstallInterface
 
 		self::printInfo('Database installed', $output);
 		return true;
+	}
+
+	/**
+	 * Whether a `modifications` version still has to run for a table at $currentVersion: `always` every time,
+	 * otherwise only while the table's version is lower. NEON turns integer-like keys (`1:`) into ints.
+	 */
+	public static function isModificationPending(string $currentVersion, string|int $modificationVersion) : bool {
+		$modificationVersion = (string) $modificationVersion;
+		return $modificationVersion === 'always' || version_compare($currentVersion, $modificationVersion) < 0;
 	}
 
 	/**
